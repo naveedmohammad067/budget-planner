@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — BudgetWise</title>
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <header class="public-header">
+    <a href="/" style="display:flex; align-items:center; gap:0.75rem; color:var(--color-white); text-decoration:none;">
+      <span class="brand-mark">₹</span>
+      <span style="font-weight:700; font-size:1.15rem;">BudgetWise</span>
+    </a>
+    <nav class="public-nav">
+      <a href="/register" class="btn btn-accent btn-sm">Create Account</a>
+    </nav>
+  </header>
+
+  <main class="auth-container">
+    <section class="card auth-card">
+      <h1>Welcome Back</h1>
+      <p style="color: var(--color-text-muted); margin-bottom: 1.25rem;">Sign in to access your private financial dashboard.</p>
+      <div id="login-error" class="alert alert-danger" style="display:none;" role="alert"></div>
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email Address</label>
+          <input class="form-control" id="login-email" type="email" required autocomplete="email" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <input class="form-control" id="login-password" type="password" required autocomplete="current-password" placeholder="Enter your password" />
+        </div>
+        <button type="submit" id="login-submit" class="btn btn-primary" style="width:100%; margin-top:0.25rem;">Sign In</button>
+      </form>
+      <p style="margin-top: 1rem; font-size: 0.92rem; color: var(--color-text-muted); text-align:center;">
+        New to BudgetWise? <a href="/register">Create an account</a>
+      </p>
+    </section>
+  </main>
+
+  <script type="module">
+    import { apiRequest, setStoredToken } from "/js/api.js";
+    import { redirectIfAuthenticated } from "/js/auth.js";
+    import { setButtonLoading } from "/js/utils.js";
+
+    redirectIfAuthenticated();
+
+    const form = document.getElementById("login-form");
+    const errBox = document.getElementById("login-error");
+    const submitBtn = document.getElementById("login-submit");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errBox.style.display = "none";
+
+      const email = document.getElementById("login-email").value.trim();
+      const password = document.getElementById("login-password").value;
+      if (!email || !password) {
+        errBox.textContent = "Please enter both your email and password.";
+        errBox.style.display = "block";
+        return;
+      }
+
+      setButtonLoading(submitBtn, true, "Signing in...");
+      try {
+        const res = await apiRequest("/api/auth/login", {
+          method: "POST",
+          body: { email, password },
+        });
+        setStoredToken(res.access_token);
+        const params = new URLSearchParams(window.location.search);
+        const next = params.get("next");
+        const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard";
+        window.location.href = safeNext;
+      } catch (err) {
+        errBox.textContent = err.message || "Login failed. Please check your credentials.";
+        errBox.style.display = "block";
+        setButtonLoading(submitBtn, false);
+      }
+    });
+  </script>
+</body>
+</html>

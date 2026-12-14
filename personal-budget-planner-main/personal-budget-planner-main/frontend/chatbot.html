@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budget Buddy AI — BudgetWise</title>
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="main-wrapper">
+      <header id="mobile-topbar" class="mobile-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Budget Buddy — AI Financial Assistant</h1>
+            <p>Ask questions about your spending, remaining budgets, savings goals, or &ldquo;Should I Buy It?&rdquo; decisions.</p>
+          </div>
+          <button type="button" id="chat-clear-btn" class="btn btn-outline btn-sm">Clear Conversation</button>
+        </div>
+
+        <section class="grid-2" style="grid-template-columns: 1fr minmax(260px, 340px); align-items: start;">
+          <article class="card">
+            <div class="chip-row" aria-label="Suggested Questions">
+              <button type="button" class="chip-btn" data-prompt="How is my financial situation this month?">Summarize my month</button>
+              <button type="button" class="chip-btn" data-prompt="I have ₹10,000 remaining. Should I purchase headphones worth ₹3,000?">Should I buy ₹3,000 headphones?</button>
+              <button type="button" class="chip-btn" data-prompt="Which categories are taking most of my budget and how can I cut back?">Where can I reduce spending?</button>
+              <button type="button" class="chip-btn" data-prompt="Am I on track to meet my savings goals?">Check savings goal pace</button>
+            </div>
+
+            <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+
+            <div id="chat-error" class="alert alert-danger" style="display:none;" role="alert"></div>
+
+            <form id="chat-form" style="display:flex; gap:0.65rem; align-items:flex-end;">
+              <div class="form-group" style="flex:1; margin:0;">
+                <label class="sr-only" for="chat-input">Ask Budget Buddy</label>
+                <textarea id="chat-input" class="form-control" rows="2" maxlength="2000" required placeholder="Ask Budget Buddy about your budgets, savings, or a purchase (e.g., Should I buy headphones worth ₹3,000?)"></textarea>
+              </div>
+              <button type="submit" id="chat-send-btn" class="btn btn-primary">Send</button>
+            </form>
+          </article>
+
+          <aside style="display:flex; flex-direction:column; gap:1rem;">
+            <article class="card card-mauve">
+              <h2 class="card-title mb-1">How Budget Buddy Works</h2>
+              <p style="font-size:0.9rem; color:var(--color-text-muted); margin:0;">
+                Our Python financial engine calculates your exact monthly income, expenses, remaining category budgets, upcoming expenses, and savings commitments directly from your database records before generating guidance.
+              </p>
+            </article>
+            <article class="card" id="purchase-eval-panel" style="display:none;">
+              <h2 class="card-title mb-1">Latest Purchase Evaluation</h2>
+              <div id="purchase-eval-body" style="font-size:0.9rem;"></div>
+            </article>
+          </aside>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/js/chatbot.js"></script>
+</body>
+</html>

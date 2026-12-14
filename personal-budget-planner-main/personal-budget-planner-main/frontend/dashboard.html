@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — BudgetWise</title>
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="main-wrapper">
+      <header id="mobile-topbar" class="mobile-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Financial Dashboard</h1>
+            <p id="dashboard-subtitle">Live overview of your monthly income, expenses, budgets, and savings.</p>
+          </div>
+          <div class="filter-bar">
+            <div class="form-group" style="margin:0;">
+              <label class="form-label" for="dash-month">Month</label>
+              <select id="dash-month" class="form-control"></select>
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label class="form-label" for="dash-year">Year</label>
+              <select id="dash-year" class="form-control"></select>
+            </div>
+            <button type="button" id="dash-apply" class="btn btn-primary">Apply Filter</button>
+          </div>
+        </div>
+
+        <section class="grid-5 mb-3" id="dash-kpis">
+          <article class="card kpi-card kpi-positive">
+            <span class="kpi-label">Monthly Income</span>
+            <span class="kpi-value" id="kpi-income">—</span>
+            <span class="kpi-sub">Selected month</span>
+          </article>
+          <article class="card kpi-card">
+            <span class="kpi-label">Monthly Expenses</span>
+            <span class="kpi-value" id="kpi-expenses">—</span>
+            <span class="kpi-sub">Selected month</span>
+          </article>
+          <article class="card kpi-card kpi-positive">
+            <span class="kpi-label">Available Balance</span>
+            <span class="kpi-value" id="kpi-balance">—</span>
+            <span class="kpi-sub" id="kpi-cumulative-sub">All-time net: —</span>
+          </article>
+          <article class="card kpi-card kpi-positive">
+            <span class="kpi-label">Total Savings</span>
+            <span class="kpi-value" id="kpi-savings">—</span>
+            <span class="kpi-sub" id="kpi-savings-sub">Across active goals</span>
+          </article>
+          <article class="card kpi-card kpi-mauve">
+            <span class="kpi-label">Budget Utilization</span>
+            <span class="kpi-value" id="kpi-budget-util">—</span>
+            <span class="kpi-sub" id="kpi-budget-sub">Monthly limit status</span>
+          </article>
+        </section>
+
+        <section class="grid-3 mb-3">
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">Expense Category Breakdown</h2>
+            </div>
+            <div class="chart-box" id="cat-chart-wrap">
+              <canvas id="dash-category-chart"></canvas>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">Income vs Expenses (6 Months)</h2>
+            </div>
+            <div class="chart-box">
+              <canvas id="dash-bar-chart"></canvas>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">Monthly Spending Trend</h2>
+            </div>
+            <div class="chart-box">
+              <canvas id="dash-line-chart"></canvas>
+            </div>
+          </article>
+        </section>
+
+        <section class="grid-2 mb-3">
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">Monthly Budget Utilization</h2>
+              <a href="/budgets" class="btn btn-secondary btn-sm">Manage Budgets</a>
+            </div>
+            <div id="dash-budgets-list"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">Savings Progress</h2>
+              <a href="/savings" class="btn btn-accent btn-sm">View Goals</a>
+            </div>
+            <div id="dash-savings-list"></div>
+          </article>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Recent Transactions</h2>
+            <a href="/transactions" class="btn btn-outline btn-sm">Full History</a>
+          </div>
+          <div id="dash-recent-tx"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>

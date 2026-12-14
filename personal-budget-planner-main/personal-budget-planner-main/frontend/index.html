@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BudgetWise — Personal Budget &amp; Savings Planner</title>
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <header class="public-header">
+    <div style="display:flex; align-items:center; gap:0.75rem;">
+      <span class="brand-mark">₹</span>
+      <span style="font-weight:700; font-size:1.15rem;">BudgetWise</span>
+    </div>
+    <nav class="public-nav" aria-label="Public Navigation">
+      <a href="/login" class="btn btn-accent btn-sm">Login</a>
+      <a href="/register" class="btn btn-secondary btn-sm">Get Started</a>
+    </nav>
+  </header>
+
+  <main class="page-content" style="max-width: 1120px; padding-top: 2.5rem;">
+    <section class="card" style="padding: 2.25rem; margin-bottom: 1.75rem; border-top: 6px solid var(--color-primary);">
+      <div class="grid-2" style="align-items: center; gap: 2rem;">
+        <div>
+          <span class="badge badge-ok mb-1">Multi-User Personal Finance Platform</span>
+          <h1 style="font-size: 2.15rem; margin-top: 0.4rem;">Plan Your Monthly Budgets, Track Spending &amp; Grow Your Savings</h1>
+          <p style="color: var(--color-text-muted); font-size: 1.05rem; margin-top: 0.75rem;">
+            BudgetWise brings your income, expenses, category limits, savings goals, interactive analytics, and AI financial coaching together in one private workspace.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top: 1.25rem;">
+            <a href="/register" class="btn btn-primary">Create Free Account</a>
+            <a href="/login" class="btn btn-outline">Sign In to Dashboard</a>
+          </div>
+        </div>
+        <div class="card card-mauve" style="padding: 1.5rem;">
+          <h2 style="font-size: 1.2rem; margin-bottom: 0.75rem;">What You Can Do</h2>
+          <ul style="margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem;">
+            <li>Track income sources and daily expenses with rich search &amp; filters.</li>
+            <li>Set overall and category monthly budgets with automatic threshold alerts.</li>
+            <li>Create savings goals and calculate exact monthly contribution targets.</li>
+            <li>Explore live Chart.js spending breakdowns and multi-month comparisons.</li>
+            <li>Ask <strong>Budget Buddy</strong> &ldquo;Should I Buy It?&rdquo; grounded in your real balances.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-3">
+      <article class="card kpi-card">
+        <span class="kpi-label">Live Budget Tracking</span>
+        <h3 style="font-size: 1.15rem;">Real-Time Utilization</h3>
+        <p style="color: var(--color-text-muted); margin: 0;">
+          Every transaction updates your remaining budget and warns you when spending crosses 80% or 100%.
+        </p>
+      </article>
+      <article class="card kpi-card kpi-positive">
+        <span class="kpi-label">Savings Planner</span>
+        <h3 style="font-size: 1.15rem;">Goal Deadline Estimates</h3>
+        <p style="color: var(--color-text-muted); margin: 0;">
+          Log deposits toward laptops, emergency funds, or travel and track the exact monthly savings pace needed.
+        </p>
+      </article>
+      <article class="card kpi-card kpi-mauve">
+        <span class="kpi-label">Budget Buddy AI</span>
+        <h3 style="font-size: 1.15rem;">Verified Affordability Advice</h3>
+        <p style="color: var(--color-text-muted); margin: 0;">
+          Our Python calculation engine checks your balance, budgets, and savings goals before generating advice.
+        </p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

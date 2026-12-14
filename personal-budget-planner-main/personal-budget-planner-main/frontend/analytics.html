@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Financial Analytics — BudgetWise</title>
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="main-wrapper">
+      <header id="mobile-topbar" class="mobile-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Financial Analytics</h1>
+            <p>Analyze multi-month income vs expenses, net savings trends, and category share.</p>
+          </div>
+          <div class="filter-bar">
+            <div class="form-group" style="margin:0;">
+              <label class="form-label" for="an-month">Month</label>
+              <select id="an-month" class="form-control"></select>
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label class="form-label" for="an-year">Year</label>
+              <select id="an-year" class="form-control"></select>
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label class="form-label" for="an-horizon">Trend Window</label>
+              <select id="an-horizon" class="form-control">
+                <option value="3">Last 3 Months</option>
+                <option value="6" selected>Last 6 Months</option>
+                <option value="12">Last 12 Months</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <section class="grid-3 mb-3">
+          <article class="card kpi-card kpi-positive">
+            <span class="kpi-label">Savings Rate (Selected Month)</span>
+            <span class="kpi-value" id="an-savings-rate">—</span>
+            <span class="kpi-sub">Net income retained</span>
+          </article>
+          <article class="card kpi-card">
+            <span class="kpi-label">Top Expense Category</span>
+            <span class="kpi-value" id="an-top-category">—</span>
+            <span class="kpi-sub" id="an-top-category-sub">—</span>
+          </article>
+          <article class="card kpi-card kpi-mauve">
+            <span class="kpi-label">Average Monthly Expense</span>
+            <span class="kpi-value" id="an-avg-expense">—</span>
+            <span class="kpi-sub" id="an-avg-sub">Over selected window</span>
+          </article>
+        </section>
+
+        <section class="grid-2 mb-3">
+          <article class="card">
+            <div class="card-header"><h2 class="card-title">Monthly Income vs Expenses</h2></div>
+            <div class="chart-box"><canvas id="an-bar-chart"></canvas></div>
+          </article>
+          <article class="card">
+            <div class="card-header"><h2 class="card-title">Expenses &amp; Net Savings Trend</h2></div>
+            <div class="chart-box"><canvas id="an-line-chart"></canvas></div>
+          </article>
+        </section>
+
+        <section class="grid-2">
+          <article class="card">
+            <div class="card-header"><h2 class="card-title">Category Expense Share</h2></div>
+            <div class="chart-box" id="an-cat-wrap"><canvas id="an-cat-chart"></canvas></div>
+          </article>
+          <article class="card">
+            <div class="card-header"><h2 class="card-title">Category Breakdown Table</h2></div>
+            <div id="an-cat-table"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/js/analytics.js"></script>
+</body>
+</html>

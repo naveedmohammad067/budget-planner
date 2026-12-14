@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transaction History — BudgetWise</title>
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="main-wrapper">
+      <header id="mobile-topbar" class="mobile-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Transaction History</h1>
+            <p>Unified ledger of all income and expense transactions with search, filters, sorting, and pagination.</p>
+          </div>
+          <div style="display:flex; gap:0.5rem;">
+            <a href="/income" class="btn btn-accent btn-sm">+ Add Income</a>
+            <a href="/expenses" class="btn btn-primary btn-sm">+ Add Expense</a>
+          </div>
+        </div>
+
+        <section class="card mb-2">
+          <div class="filter-bar">
+            <div class="form-group" style="margin:0; flex:1; min-width:170px;">
+              <label class="form-label" for="tx-search">Search Description</label>
+              <input id="tx-search" class="form-control" type="search" placeholder="Search description, category, method..." />
+            </div>
+            <div class="form-group" style="margin:0; min-width:130px;">
+              <label class="form-label" for="tx-type">Type</label>
+              <select id="tx-type" class="form-control">
+                <option value="">All Types</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0; min-width:150px;">
+              <label class="form-label" for="tx-category">Category</label>
+              <select id="tx-category" class="form-control">
+                <option value="">All Categories</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label class="form-label" for="tx-start">Start Date</label>
+              <input id="tx-start" class="form-control" type="date" />
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label class="form-label" for="tx-end">End Date</label>
+              <input id="tx-end" class="form-control" type="date" />
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label class="form-label" for="tx-sort">Sort By</label>
+              <select id="tx-sort" class="form-control">
+                <option value="date:desc">Date (Newest)</option>
+                <option value="date:asc">Date (Oldest)</option>
+                <option value="amount:desc">Amount (High-Low)</option>
+                <option value="amount:asc">Amount (Low-High)</option>
+              </select>
+            </div>
+            <button type="button" id="tx-reset-filters" class="btn btn-outline">Reset</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div id="tx-table-container"></div>
+          <div class="pagination-bar" id="tx-pagination"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/js/transactions.js"></script>
+</body>
+</html>

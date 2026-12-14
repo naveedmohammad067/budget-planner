@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile &amp; Settings — BudgetWise</title>
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div class="main-wrapper">
+      <header id="mobile-topbar" class="mobile-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>User Profile &amp; Settings</h1>
+            <p>Manage your account details, currency display preference, and password security.</p>
+          </div>
+        </div>
+
+        <section class="grid-2" style="align-items: start;">
+          <article class="card">
+            <h2 class="card-title mb-2">Profile Information</h2>
+            <div id="profile-error" class="alert alert-danger" style="display:none;" role="alert"></div>
+            <form id="profile-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="prof-email">Email Address</label>
+                <input id="prof-email" class="form-control" type="email" disabled />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-name">Full Name</label>
+                <input id="prof-name" class="form-control" type="text" required minlength="2" maxlength="120" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-currency">Currency Symbol</label>
+                <select id="prof-currency" class="form-control">
+                  <option value="₹">₹ (INR)</option>
+                  <option value="$">$ (USD)</option>
+                  <option value="€">€ (EUR)</option>
+                  <option value="£">£ (GBP)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Member Since</label>
+                <div id="prof-created" style="color:var(--color-text-muted); font-size:0.92rem;">—</div>
+              </div>
+              <button type="submit" id="prof-save-btn" class="btn btn-primary">Save Profile</button>
+            </form>
+          </article>
+
+          <article class="card">
+            <h2 class="card-title mb-2">Change Password</h2>
+            <div id="pw-error" class="alert alert-danger" style="display:none;" role="alert"></div>
+            <form id="password-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="pw-current">Current Password</label>
+                <input id="pw-current" class="form-control" type="password" required autocomplete="current-password" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pw-new">New Password</label>
+                <input id="pw-new" class="form-control" type="password" required minlength="8" maxlength="72" autocomplete="new-password" placeholder="At least 8 characters with letters &amp; numbers" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pw-confirm">Confirm New Password</label>
+                <input id="pw-confirm" class="form-control" type="password" required autocomplete="new-password" />
+              </div>
+              <button type="submit" id="pw-save-btn" class="btn btn-secondary">Update Password</button>
+            </form>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/js/profile.js"></script>
+</body>
+</html>
